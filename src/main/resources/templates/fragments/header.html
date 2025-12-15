@@ -1,0 +1,24 @@
+
+<header th:fragment="header" class="bg-primary py-3 mb-4">
+    <nav class="container d-flex justify-content-between align-items-center">
+        <a th:href="@{/vendas/list}" class="text-white text-decoration-none fs-4 fw-bold">Sistema</a>
+
+        <div>
+            <a th:href="@{/vendas/list}" class="btn btn-light btn-sm me-2">Vendas</a>
+            <a th:href="@{/produtos/list}" class="btn btn-light btn-sm me-2">Produtos</a>
+            <a th:href="@{/pessoas/list}" class="btn btn-light btn-sm me-2">Clientes</a>
+
+            <a th:href="@{/carrinho}" class="btn btn-light btn-sm position-relative">
+
+
+                Carrinho
+
+                <span th:if="${session.qtCarrinho != null and session.qtCarrinho > 0}"
+                      class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                    <span th:text="${session.qtCarrinho}">0</span>
+                </span>
+
+            </a>
+        </div>
+    </nav>
+</header>

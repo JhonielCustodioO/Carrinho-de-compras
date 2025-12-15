@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt"
+      th:replace="~{fragments/layout :: layout(~{fragments/head :: head('Cadastro Pessoa Física')}, ~{::main})}">
+<main>
+    <h2 class="text-center mb-4">Cadastro de Pessoa Física</h2>
+
+    <div class="mb-3 text-end">
+        <a th:href="@{/pessoas/list}" class="btn btn-secondary">Voltar</a>
+    </div>
+
+    <form th:action="@{/pessoas/save-fisica}" th:object="${pessoaFisica}" method="post" class="border p-4 rounded shadow-sm bg-light">
+
+        <div class="mb-3">
+            <label class="form-label">Nome</label>
+            <input type="text" class="form-control" th:field="*{nome}" placeholder="Digite o nome completo">
+            <div class="text-danger" th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">CPF</label>
+            <input type="text" class="form-control" th:field="*{cpf}" placeholder="Digite o CPF">
+            <div class="text-danger" th:if="${#fields.hasErrors('cpf')}" th:errors="*{cpf}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" th:field="*{email}" placeholder="Digite o email">
+            <div class="text-danger" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Telefone</label>
+            <input type="text" class="form-control" th:field="*{telefone}" placeholder="Digite o telefone">
+            <div class="text-danger" th:if="${#fields.hasErrors('telefone')}" th:errors="*{telefone}"></div>
+        </div>
+
+        <div class="text-center mt-4">
+            <button type="submit" class="btn btn-primary px-4">Salvar</button>
+        </div>
+    </form>
+
+</main>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt"
+      th:replace="~{fragments/layout :: layout(~{fragments/head :: head('Lista de Clientes')}, ~{::main})}">
+
+<main>
+
+    <h2 class="text-center mb-4">Lista de Clientes</h2>
+
+
+    <div class="alert alert-success" role="alert" th:if="${sucesso != null}">
+        <span th:text="${sucesso != null ? sucesso : ''}"></span>
+    </div>
+
+    <div class="mb-3 text-end">
+        <a th:href="@{/pessoas/form-fisica}" class="btn btn-primary">Novo Cliente PF</a>
+        <a th:href="@{/pessoas/form-juridica}" class="btn btn-success">Novo Cliente PJ</a>
+    </div>
+
+    <form method="get" action="/pessoas/filtro" class="row g-3 mb-4">
+        <div class="col-auto">
+            <input type="text" name="nome" class="form-control" placeholder="Filtrar por nome"
+                   th:value="${nome}">
+        </div>
+        <div class="col-auto">
+            <button class="btn btn-primary">Filtrar</button>
+        </div>
+    </form>
+
+    <table class="table table-bordered table-hover align-middle">
+        <thead class="table-light">
+        <tr>
+            <th>ID</th>
+            <th>Tipo</th>
+            <th>Nome / Razão Social</th>
+            <th>CPF / CNPJ</th>
+            <th>Email</th>
+            <th>Telefone</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="p : ${pessoas}">
+            <td th:text="${p.id}"></td>
+            <td th:text="${p.tipoPessoa}"></td>
+
+            <td th:text="${p.dtype == 'PessoaFisica' ? p.nome : p.razaoSocial}"></td>
+            <td th:text="${p.dtype == 'PessoaFisica' ? p.cpf : p.cnpj}"></td>
+
+            <td th:text="${p.email}"></td>
+            <td th:text="${p.telefone}"></td>
+        </tr>
+        </tbody>
+    </table>
+
+</main>
+</html>
