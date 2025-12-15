@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt"
+      th:replace="~{fragments/layout :: layout(~{fragments/head :: head('Detalhes da Venda')}, ~{::main})}">
+<main>
+    <h2 class="text-center mb-4">Detalhes da Venda</h2>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <p><strong>ID:</strong> <span th:text="${venda.id}"></span></p>
+            <p><strong>Data:</strong> <span th:text="${venda.data}"></span></p>
+            <p><strong>Cliente:</strong>
+                <span th:text="${venda.cliente.tipoPessoa == 'FISICA' ? venda.cliente.nome : venda.cliente.razaoSocial}"></span>
+            </p>
+        </div>
+    </div>
+
+    <h4 class="mb-3">Itens</h4>
+    <table class="table table-bordered table-hover align-middle">
+        <thead class="table-light">
+        <tr>
+            <th>Produto</th>
+            <th>Quantidade</th>
+            <th>Valor Unitário</th>
+            <th>Subtotal</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="item : ${venda.itens}">
+            <td th:text="${item.produto.descricao}"></td>
+            <td th:text="${item.quantidade}"></td>
+            <td th:text="${item.produto.valor}"></td>
+            <td th:text="${item.total}"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div class="alert alert-success mt-3">
+        <strong>Total:</strong> R$ <span th:text="${venda.total}"></span>
+    </div>
+
+    <a th:href="@{/vendas/list}" class="btn btn-secondary mt-3">Voltar</a>
+</main>
+</html>

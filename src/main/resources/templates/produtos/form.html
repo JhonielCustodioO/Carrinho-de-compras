@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt"
+      th:replace="~{fragments/layout :: layout(~{fragments/head :: head('Produto')}, ~{::main})}">
+<main>
+    <h2 th:text="${produto.id != null} ? 'Editar Produto' : 'Novo Produto'" class="text-center mb-4"></h2>
+
+    <form th:action="${produto.id != null} ? @{/produtos/update} : @{/produtos/save}"
+          th:object="${produto}" method="post"
+          enctype="multipart/form-data"
+          class="border p-4 rounded shadow-sm bg-light">
+
+        <input type="hidden" th:field="*{id}"/>
+
+
+        <div class="mb-3">
+            <label class="form-label">Descrição</label>
+            <input type="text" class="form-control"
+                   th:field="*{descricao}" placeholder="Descrição do produto">
+
+
+            <div class="text-danger mt-1"
+                 th:if="${#fields.hasErrors('descricao')}"
+                 th:errors="*{descricao}"></div>
+        </div>
+
+
+        <div class="mb-3">
+            <label class="form-label">Valor</label>
+            <input type="number" step="0.01"
+                   class="form-control" th:field="*{valor}"
+                   placeholder="Valor do produto">
+
+
+            <div class="text-danger mt-1"
+                 th:if="${#fields.hasErrors('valor')}"
+                 th:errors="*{valor}"></div>
+        </div>
+
+
+        <div class="mb-3">
+            <label class="form-label">URL da Imagem do Produto</label>
+            <input type="text" class="form-control"
+                   th:field="*{imagem}" placeholder="Cole a URL da imagem">
+
+
+            <div class="text-danger mt-1"
+                 th:if="${#fields.hasErrors('imagem')}"
+                 th:errors="*{imagem}"></div>
+        </div>
+
+        <button type="submit" class="btn btn-success">Salvar</button>
+        <a th:href="@{/produtos/list}" class="btn btn-secondary">Cancelar</a>
+    </form>
+</main>
+</html>

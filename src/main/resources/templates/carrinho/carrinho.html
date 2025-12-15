@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt"
+      th:replace="~{fragments/layout :: layout(~{fragments/head :: head('Carrinho de Compras')}, ~{::main})}">
+<main class="container my-4">
+
+    <h1 class="mb-4">Carrinho de Compras</h1>
+
+    <div th:if="${#lists.isEmpty(carrinho.itens)}">
+        <p>O carrinho está vazio.</p>
+        <a th:href="@{/produtos/list}" class="btn btn-primary">Voltar para Produtos</a>
+    </div>
+
+    <div th:unless="${#lists.isEmpty(carrinho.itens)}">
+
+        <table class="table table-bordered align-middle">
+            <thead>
+            <tr>
+                <th>Produto</th>
+                <th>Preço Unitário</th>
+                <th>Quantidade</th>
+                <th>Subtotal</th>
+                <th>Ações</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${carrinho.itens}">
+                <td th:text="${item.produto.descricao}"></td>
+                <td>R$ <span th:text="${item.valorUnitario}">0.00</span></td>
+                <td>
+                    <form th:action="@{/carrinho/atualizar/{id}(id=${item.produto.id})}"
+                          method="post"
+                          class="d-flex gap-2">
+                        <input type="number"
+                               name="quantidade"
+                               th:value="${item.quantidade}"
+                               min="1"
+                               class="form-control"
+                               style="width: 80px;">
+                        <button type="submit" class="btn btn-sm btn-primary">
+                            Atualizar
+                        </button>
+                    </form>
+                </td>
+                <td>R$ <span th:text="${item.valorUnitario * item.quantidade}">0.00</span></td>
+                <td>
+                    <a th:href="@{/carrinho/remove/{id}(id=${item.produto.id})}"
+                       class="btn btn-sm btn-danger">
+                        Remover
+                    </a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div class="d-flex justify-content-between align-items-center mt-4">
+            <h4>Total: R$ <span th:text="${totalGeral}">0.00</span></h4>
+
+            <form th:action="@{/carrinho/finalizar}"
+                  th:object="${finalizarVendaForm}"
+                  method="post"
+                  class="d-flex gap-2 align-items-center">
+
+                <div>
+                    <select th:field="*{clienteId}"
+                            class="form-select">
+                        <option value="">Selecione o Cliente</option>
+                        <option th:each="cliente : ${clientes}"
+                                th:value="${cliente.id}"
+                                th:text="${cliente.dtype == 'PessoaFisica'
+                              ? cliente.nome
+                              : cliente.razaoSocial}">
+                        </option>
+                    </select>
+
+                    <!-- ERRO DO BEAN VALIDATION -->
+                    <div class="text-danger mt-1"
+                         th:errors="*{clienteId}">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    Finalizar Compra
+                </button>
+            </form>
+
+
+        </div>
+
+        <div class="mt-3">
+            <a th:href="@{/produtos/list}" class="btn btn-secondary">
+                Continuar Comprando
+            </a>
+        </div>
+
+    </div>
+
+</main>
+</html>
